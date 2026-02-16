@@ -30,7 +30,7 @@ function setTitle() {
 </script>
 
 <style lang="scss">
-@import './style/base.scss';
-@import './style/element.scss';
-@import './style/var.scss';
+@use './style/base.scss';
+@use './style/element.scss';
+@use './style/var.scss';
 </style>
