@@ -2,6 +2,7 @@
 /dist
 /node_modules
 /src/generated/prisma
+*.tsbuildinfo
 /prisma7.config.js
 /prisma7.config.js.map
 /prisma7.config.d.ts
