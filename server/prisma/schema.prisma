@@ -96,7 +96,7 @@ model Trade {
   id         String    @id @db.VarChar(20)
   amount     Decimal   @db.Decimal(10, 2)
   belongId   String    @default("") @map("belong_id") @db.VarChar(20)
-  commission Float     @db.Float
+  commission Decimal   @db.Decimal(5, 4)
   createId   String    @map("create_id") @db.VarChar(20)
   createTime DateTime  @map("create_time") @db.DateTime(0)
   remark     String    @default("") @db.VarChar(255)

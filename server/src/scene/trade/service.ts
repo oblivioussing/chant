@@ -54,7 +54,10 @@ export class TradeService extends BaseService {
     })
     if (row) {
       const data = await this.userIdToName(row, ['belongId', 'userId'])
-      result.success({ data, msg: '交易信息查询成功' })
+      result.success({
+        data: this.commissionToNumber(data),
+        msg: '交易信息查询成功'
+      })
     } else {
       result.fail('交易信息查询失败')
     }
@@ -70,7 +73,8 @@ export class TradeService extends BaseService {
       where: trade
     })
     const total = await prisma.trade.count({ where: trade })
-    pageData.list = await this.userIdsToName(rows, ['belongId', 'userId'])
+    const list = await this.userIdsToName(rows, ['belongId', 'userId'])
+    pageData.list = list.map((item) => this.commissionToNumber(item))
     pageData.total = total
     result.success({ data: pageData, msg: '查询交易列表成功' })
     return result
@@ -91,5 +95,12 @@ export class TradeService extends BaseService {
       result.fail('交易更新失败')
     }
     return result
+  }
+  // 提成转为数值，保持前端接口类型不变
+  private commissionToNumber<T extends { commission?: any }>(data: T): T {
+    if (data.commission !== null && data.commission !== undefined) {
+      data.commission = Number(data.commission)
+    }
+    return data
   }
 }
