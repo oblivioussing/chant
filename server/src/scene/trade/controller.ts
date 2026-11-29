@@ -13,7 +13,7 @@ export class TradeController {
   // 新增
   @Post('add')
   @UsePipes(new ZodValidation(AddVali))
-  async add(@Body() trade: TradeEntity) {
+  async add(@BodyModel(tradeEntity) trade: TradeEntity) {
     const result = await this.tradeService.add(trade)
     return result
   }

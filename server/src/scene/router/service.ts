@@ -20,7 +20,7 @@ export class RouterService extends BaseService {
     }
     // 获取序号
     const count = await prisma.router.count({
-      where: { level: data.level, parentId: router.id }
+      where: { level: data.level, parentId: data.parentId }
     })
     data.sequence = count
     // create

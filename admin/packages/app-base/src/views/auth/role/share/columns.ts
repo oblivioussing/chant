@@ -6,19 +6,19 @@ export default () => {
       prop: 'first',
       label: '一级菜单',
       slot: ['list'],
-      width: 100
+      width: 120
     },
     {
       prop: 'second',
       label: '二级菜单',
       slot: ['list'],
-      width: 100
+      width: 120
     },
     {
       prop: 'third',
       label: '三级菜单',
       slot: ['list'],
-      width: 100
+      width: 120
     },
     {
       prop: 'funs',

@@ -15,8 +15,17 @@ import { More } from '@element-plus/icons-vue'
 
 <style lang="scss">
 .dropdown {
+  border: none;
   color: var(--main-color);
   cursor: pointer;
   margin-left: 5px;
+  outline: none;
+  box-shadow: none;
+  &:focus,
+  &:focus-visible {
+    border: none;
+    outline: none;
+    box-shadow: none;
+  }
 }
 </style>

@@ -73,7 +73,7 @@ function show(type: Option) {
   justify-content: center;
   width: 100%;
   :deep(.el-button.is-link) {
-    font-size: 16px;
+    font-size: 18px;
   }
   :deep(.el-button + .el-button) {
     margin-left: 0;
