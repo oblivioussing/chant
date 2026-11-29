@@ -4,6 +4,7 @@
     v-model:text="text"
     v-bind="$attrs"
     api-path="user/list"
+    title="选择用户"
     :columns="columns()"
     :dict="dict"
     ref="tableRef"

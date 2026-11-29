@@ -6,7 +6,7 @@ type ZodObj = Partial<Record<Keys, ZodType>>
 
 const Base = z
   .object({
-    level: z.number({ required_error: '等级不能为空' }),
+    level: z.number({ error: '等级不能为空' }),
     name: z.string().nonempty('名称不能为空')
   } satisfies ZodObj)
   .passthrough()

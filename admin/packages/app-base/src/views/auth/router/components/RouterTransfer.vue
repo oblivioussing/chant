@@ -87,10 +87,10 @@ async function getTargetList() {
   state.targetList = data
 }
 // 源
-function onSource(_: Model, row: { checkedNodes: Model[] }) {
+function onSource(_: Model, row: any) {
   state.form.ids = row.checkedNodes
-    .filter((item) => item.level === 2)
-    .map((item) => item.id)
+    .filter((item: { level: number }) => item.level === 2)
+    .map((item: { id: string }) => item.id)
 }
 // 目标
 function onTarget(row: Model) {

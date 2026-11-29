@@ -22,7 +22,7 @@ import { shiki } from 'chant'
 // emits
 const emits = defineEmits(['change'])
 // model
-const vModel = defineModel()
+const vModel = defineModel<string>()
 // state
 const state = reactive({
   data: [] as any[]

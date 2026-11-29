@@ -11,6 +11,7 @@ import sence from './scene'
 @Module({
   imports: [
     I18nModule.forRootAsync({
+      imports: [ConfigModule],
       useFactory: () => ({
         fallbackLanguage: 'en',
         loaderOptions: {

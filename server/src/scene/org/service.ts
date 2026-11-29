@@ -1,4 +1,4 @@
-import { type Org } from '@prisma/client'
+import { type Org } from '@/generated/prisma/client'
 import { prisma, BaseService, Result } from '@/share'
 import type { Many } from '@/type'
 import { base } from '@/utils'

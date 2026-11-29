@@ -38,7 +38,7 @@ import { type TreeInstance } from 'element-plus'
 import { onActivated, reactive, ref } from 'vue'
 import { useScroll } from '@vueuse/core'
 import { useLister } from 'chant'
-import { type Model } from '../share'
+import { type Model } from '../../org/share'
 import MixForm from './MixForm.vue'
 
 // emits

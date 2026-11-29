@@ -1,4 +1,4 @@
-import { type Position } from '@prisma/client'
+import { type Position } from '@/generated/prisma/client'
 
 export const positionEntity = {
   id: '', // id

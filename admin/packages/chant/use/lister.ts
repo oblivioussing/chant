@@ -213,7 +213,6 @@ function useLister(config?: { method?: Function; type?: FormType }) {
   }
   // 切换某一行的选中状态
   function toggleRowSelection(row: any, selected?: boolean) {
-    // @ts-expect-error
     tableInstance.toggleRowSelection(row, selected)
   }
   // 路由参数是否变化

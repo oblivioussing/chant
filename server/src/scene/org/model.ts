@@ -1,4 +1,4 @@
-import { type Org } from '@prisma/client'
+import { type Org } from '@/generated/prisma/client'
 
 export const orgEntity = {
   id: '', // id

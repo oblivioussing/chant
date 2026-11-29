@@ -1,4 +1,4 @@
-import { Prisma, type Router } from '@prisma/client'
+import { Prisma, type Router } from '@/generated/prisma/client'
 import { prisma, toSelect } from '@/share'
 import { routerEntity, type RouterEntity } from './model'
 

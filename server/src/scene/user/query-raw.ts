@@ -1,4 +1,4 @@
-import { type Role } from '@prisma/client'
+import { type Role } from '@/generated/prisma/client'
 import { prisma, toSelect, toWhere } from '@/share'
 import { Page } from '@/type'
 import { userEntity, type UserEntity } from './model'

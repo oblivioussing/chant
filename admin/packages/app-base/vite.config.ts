@@ -6,10 +6,13 @@ import { defineConfig, loadEnv } from 'vite'
 import { lazyImport, VxeResolver } from 'vite-plugin-lazy-import'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import setupName from './vite-plugins/setup-name'
+import setupName from './vite-plugins/setup-name.ts'
 
 export default defineConfig(({ mode }) => {
   const { VITE_API_URL } = loadEnv(mode, 'env')
+  const apiUrl = new URL(VITE_API_URL)
+  const apiPath =
+    apiUrl.pathname === '/' ? '' : apiUrl.pathname.replace(/\/+$/, '')
   return {
     base: '/',
     define: {
@@ -52,8 +55,8 @@ export default defineConfig(({ mode }) => {
       proxy: {
         // api请求
         '/proxy': {
-          target: VITE_API_URL,
-          rewrite: (path) => path.replace(/proxy/, ''),
+          target: apiUrl.origin,
+          rewrite: (path) => path.replace(/^\/proxy/, apiPath),
           changeOrigin: true,
           secure: false
         }

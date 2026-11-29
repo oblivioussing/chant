@@ -1,5 +1,5 @@
 import { customAlphabet } from 'nanoid'
-import { Prisma } from '@prisma/client'
+import { Prisma } from '@/generated/prisma/client'
 import type { Many, Page } from '@/type'
 import { decrypt } from './crypto'
 

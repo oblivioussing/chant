@@ -1,4 +1,4 @@
-import type { Trade } from '@prisma/client'
+import type { Trade } from '@/generated/prisma/client'
 import { prisma, BaseService, PageData, Result } from '@/share'
 import { Many, Page } from '@/type'
 import { base } from '@/utils'

@@ -1,9 +1,25 @@
-import { Prisma, PrismaClient } from '@prisma/client'
+import { PrismaMariaDb } from '@prisma/adapter-mariadb'
+import { Prisma, PrismaClient } from '@/generated/prisma/client'
 
 const { empty, raw, sql } = Prisma
 
+const databaseUrl = process.env.MY_SQL_URL
+
+if (!databaseUrl) {
+  throw new Error('MY_SQL_URL is not configured')
+}
+
+const url = new URL(databaseUrl)
+const adapter = new PrismaMariaDb({
+  host: url.hostname,
+  port: Number(url.port || 3306),
+  user: decodeURIComponent(url.username),
+  password: decodeURIComponent(url.password),
+  database: decodeURIComponent(url.pathname.replace(/^\//, ''))
+})
+
 // prisma实例
-export const prisma = new PrismaClient()
+export const prisma = new PrismaClient({ adapter })
 // 实体转查询字段
 export function toSelect<T>(
   entity: T,

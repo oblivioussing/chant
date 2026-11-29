@@ -6,10 +6,10 @@ type ZodObj = Partial<Record<Keys, ZodType>>
 
 const Base = z
   .object({
-    amount: z.number({ required_error: '售价不能为空' }),
+    amount: z.number({ error: '售价不能为空' }),
     userId: z.string().nonempty('销售员不能为空'),
     commission: z
-      .number({ required_error: '提成不能为空' })
+      .number({ error: '提成不能为空' })
       .min(0.1, '不能小于0.1')
       .max(0.15, '不能大于0.15')
   } satisfies ZodObj)

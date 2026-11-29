@@ -1,4 +1,4 @@
-import { Prisma, type Role } from '@prisma/client'
+import { Prisma, type Role } from '@/generated/prisma/client'
 import { prisma, toSelect } from '@/share'
 import { roleEntity, type RoleEntity } from './model'
 

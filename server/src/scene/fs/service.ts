@@ -1,4 +1,4 @@
-import type { File } from '@prisma/client'
+import type { File } from '@/generated/prisma/client'
 import { prisma, BaseService, Result } from '@/share'
 
 export class FsService extends BaseService {

@@ -156,10 +156,10 @@ function onAll() {
   })
 }
 // 功能change
-function onFun(row: Item, type: Type) {
+function onFun(row: any, type: Type) {
   let checked = 0 as 0 | 1
   if (type === 'funs') {
-    const status = row.funs?.some((item) => item.checked)
+    const status = row.funs?.some((item: Fun) => item.checked)
     checked = status ? 1 : 0
   } else {
     checked = row[type]?.checked ? 1 : 0

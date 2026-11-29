@@ -1,4 +1,4 @@
-import { Prisma } from '@prisma/client'
+import { Prisma } from '@/generated/prisma/client'
 import { prisma, BaseService, Result } from '@/share'
 import { type BonusEntity, type BonusVo } from './model'
 

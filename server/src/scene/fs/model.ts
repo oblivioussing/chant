@@ -1,4 +1,4 @@
-import { type File } from '@prisma/client'
+import { type File } from '@/generated/prisma/client'
 
 export const fileEntity = {
   id: '', // id

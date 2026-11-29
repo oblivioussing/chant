@@ -6,7 +6,7 @@ import {
 import { ZodError, ZodSchema } from 'zod'
 
 function formatZodError(error: ZodError) {
-  return error.errors.map((err) => err.message)
+  return error.issues.map((err) => err.message)
 }
 
 export class ZodValidation implements PipeTransform {

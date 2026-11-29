@@ -4,6 +4,8 @@
     "./components.d.ts",
     "./env.d.ts",
     "./global.d.ts",
+    "../chant/**/*.ts",
+    "../chant/**/*.vue",
     "./src/**/*",
     "./src/**/*.vue"
   ],
@@ -11,9 +13,10 @@
   "compilerOptions": {
     "composite": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-    "baseUrl": ".",
     "paths": {
-      "@app-base/*": ["./src/*"]
+      "@app-base/*": ["./src/*"],
+      "@chant": ["../chant/index.ts"],
+      "@chant/*": ["../chant/*"]
     }
   }
 }

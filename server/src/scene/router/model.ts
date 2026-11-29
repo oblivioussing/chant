@@ -1,4 +1,4 @@
-import { type Router } from '@prisma/client'
+import { type Router } from '@/generated/prisma/client'
 
 export const routerEntity = {
   id: '', // id

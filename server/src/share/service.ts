@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { REQUEST } from '@nestjs/core'
-import { Prisma } from '@prisma/client'
+import { Prisma } from '@/generated/prisma/client'
 import { I18nContext, I18nService } from 'nestjs-i18n'
 import { base } from '@/utils'
 import { prisma } from './prisma'

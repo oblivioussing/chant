@@ -1,4 +1,4 @@
-import { Prisma, type Router } from '@prisma/client'
+import { Prisma, type Router } from '@/generated/prisma/client'
 import { prisma, BaseService, Result } from '@/share'
 import { base } from '@/utils'
 import { TypeEnum } from './enum'

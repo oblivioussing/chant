@@ -1,5 +1,5 @@
 import { compare, hash } from 'bcrypt'
-import type { User } from '@prisma/client'
+import type { User } from '@/generated/prisma/client'
 import { Inject } from '@nestjs/common'
 import { RedisEnum } from '@/enum'
 import { RedisService } from '@/module/redis/service'

@@ -32,12 +32,14 @@
         <div>{{ file.name }}</div>
         <div class="flex-1"></div>
         <el-icon
-          v-if="file.filePath"
+          v-if="(file as unknown as DataItem).filePath"
           class="file-icon"
-          @click="onDownload(file)">
+          @click="onDownload(file as unknown as DataItem)">
           <Download />
         </el-icon>
-        <el-icon class="file-icon close" @click="onDelete(file)">
+        <el-icon
+          class="file-icon close"
+          @click="onDelete(file as unknown as DataItem)">
           <Close />
         </el-icon>
       </div>

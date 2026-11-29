@@ -239,7 +239,7 @@ function allCheckedStatus() {
   const spanEl = labelEl?.querySelector('.el-checkbox__input')
   const inputEl = spanEl?.querySelector(
     '.el-checkbox__original'
-  ) as InputHTMLAttributes
+  ) as unknown as InputHTMLAttributes
   if (vModel.value?.all === 1) {
     labelEl?.classList.add('is-disabled')
     spanEl?.classList.add('is-disabled')
@@ -388,10 +388,10 @@ function translate(column: Column) {
 .chant-table {
   flex: 1;
   overflow: hidden;
-  :deep(.el-button.is-link) {
+  .el-button.is-link {
     font-weight: normal;
   }
-  :deep(.el-button + .el-button) {
+  .el-button + .el-button {
     margin-left: 3px;
   }
   .el-table__inner-wrapper {

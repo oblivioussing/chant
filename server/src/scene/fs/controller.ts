@@ -1,5 +1,5 @@
 import { Controller, Post, Request } from '@nestjs/common'
-import { type File } from '@prisma/client'
+import { type File } from '@/generated/prisma/client'
 import { Result } from '@/share'
 import { FsService } from './service'
 import { saveFile } from './utils'

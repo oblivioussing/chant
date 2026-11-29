@@ -1,4 +1,4 @@
-import { Prisma, type Trade } from '@prisma/client'
+import { Prisma, type Trade } from '@/generated/prisma/client'
 
 export const tradeEntity = {
   id: '', // id

@@ -2,6 +2,7 @@
   "name": "@app/base",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start:dev": "vite --host --mode dev",
     "start:test": "vite --host --mode test",

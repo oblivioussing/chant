@@ -13,7 +13,7 @@ async function bootstrap() {
     new FastifyAdapter()
   )
   app.register(multipart as any)
-  app.setGlobalPrefix('/chant/')
+  app.setGlobalPrefix('chant')
   app.useGlobalFilters(new GlobalExceptionFilter())
   app.useGlobalInterceptors(new TransformInterceptor())
   await app.listen(7000, '0.0.0.0')
