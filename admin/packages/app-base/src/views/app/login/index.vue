@@ -11,8 +11,7 @@
           <el-input
             v-model="state.form.loginName"
             :placeholder="t('loginName')"
-            :prefix-icon="User"
-            size="large">
+            :prefix-icon="User">
           </el-input>
         </el-form-item>
         <!-- 密码 -->
@@ -21,7 +20,6 @@
             v-model="state.form.password"
             :placeholder="t('password')"
             :prefix-icon="Lock"
-            size="large"
             type="password">
           </el-input>
         </el-form-item>
@@ -30,7 +28,6 @@
       <el-button
         class="login-btn"
         :loading="state.loading"
-        size="large"
         type="primary"
         @click="onLogin">
         {{ t('login') }}

@@ -178,6 +178,7 @@ const zh = { ...props.lang?.zh, chant: chantLang.zh }
 const { t } = useI18n({ messages: { en, zh } })
 const { t: gt } = useI18n({ useScope: 'global' })
 const resizeThrottle = useThrottleFn(containerAuto, 1000)
+const COLLAPSED_HEIGHT = 56
 // ref
 const formRef = ref<FormInstance>()
 const searchRef = ref()
@@ -247,9 +248,22 @@ function bindQueryValue() {
 function containerAuto() {
   if (state.arrow === 'up') {
     const el = searchRef.value as HTMLElement
+    const formItems = Array.from(
+      el.querySelectorAll<HTMLElement>('.form .el-form-item')
+    )
+    const rowCount = new Set(
+      formItems.map((item) => Math.round(item.offsetTop))
+    ).size
+
+    // 单行搜索条件不需要展开，保持与树搜索栏一致的高度
+    if (rowCount <= 1) {
+      el.style.height = `${COLLAPSED_HEIGHT}px`
+      return
+    }
+
     el.style.height = 'auto'
     const height = el.offsetHeight
-    el.style.height = '48px'
+    el.style.height = `${COLLAPSED_HEIGHT}px`
     setTimeout(() => {
       el.style.height = height + 'px'
     }, 0)
@@ -280,7 +294,7 @@ function getDynamicText(column: Column) {
 function onCollapse(type: 'down' | 'up') {
   state.arrow = type
   if (type === 'down') {
-    searchRef.value.style.height = '48px'
+    searchRef.value.style.height = `${COLLAPSED_HEIGHT}px`
   } else {
     // 容器高度自适应
     containerAuto()
@@ -335,10 +349,10 @@ function translate(column: Column, type?: 'enter' | 'select') {
 
 <style lang="scss">
 .chant-table-search {
-  --input-width: 165px;
+  --input-width: 200px;
   box-sizing: border-box;
   display: flex;
-  height: 48px;
+  height: 56px;
   margin-bottom: 5px;
   overflow: hidden;
   transition: height 0.3s;

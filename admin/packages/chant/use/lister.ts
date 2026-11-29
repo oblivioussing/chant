@@ -3,9 +3,9 @@ import { onActivated, onScopeDispose } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { bus, element, shiki, useChaoser } from '@chant'
-import type { ListState as State, FormType, PageType } from '@chant/type'
+import type { ListState as State, PageType } from '@chant/type'
 
-function useLister(config?: { method?: Function; type?: FormType }) {
+function useLister(config?: { method?: Function }) {
   const chaoser = useChaoser()
   const { t: gt } = useI18n({ useScope: 'global' })
   const route = useRoute()
@@ -14,7 +14,6 @@ function useLister(config?: { method?: Function; type?: FormType }) {
     columns: [],
     copyFlag: 0 as 0 | 1,
     extra: {} as any,
-    formType: config?.type || 'dialog',
     keepQuery: {} as any,
     list: [] as any[],
     loading: false,
@@ -155,11 +154,6 @@ function useLister(config?: { method?: Function; type?: FormType }) {
   function isSelected(state: State) {
     return state.selections.length > 0 || state.all === 1
   }
-  // 页面跳转
-  function jump(to: string, query?: any) {
-    const path = route.path + to
-    chaoser.push({ path, query })
-  }
   // 操作
   async function operate(
     path: string,
@@ -244,15 +238,10 @@ function useLister(config?: { method?: Function; type?: FormType }) {
     },
     params = {}
   ) {
-    if (state.formType === 'page') {
-      const copyFlag = config.copyFlag
-      jump(`/${config.type}`, { ...params, copyFlag })
-    } else {
-      state.selection = params
-      state.pageType = config.type
-      state.mixForm = true
-      state.copyFlag = config.copyFlag
-    }
+    state.selection = params
+    state.pageType = config.type
+    state.mixForm = true
+    state.copyFlag = config.copyFlag
   }
   // 重置
   function _reset(state: State) {
@@ -274,7 +263,6 @@ function useLister(config?: { method?: Function; type?: FormType }) {
     getData,
     getListParams,
     isSelected,
-    jump,
     operate,
     permission,
     remove,

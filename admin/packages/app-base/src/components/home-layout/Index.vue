@@ -1,5 +1,5 @@
 <template>
-  <el-config-provider :locale="locale" size="small">
+  <el-config-provider :locale="locale">
     <!-- header -->
     <nav-bar v-model="state.isCollapse"></nav-bar>
     <!-- body -->
@@ -25,6 +25,7 @@
 import { computed, reactive } from 'vue'
 import { ElConfigProvider } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
 import { useAppStore } from 'chant'
 import NavBar from './NavBar.vue'
 import NavMenu from './NavMenu.vue'
@@ -41,7 +42,7 @@ let state = reactive({
 const locale = computed(() => {
   const map = {
     zh: zhCn,
-    en: undefined
+    en
   }
   return map[appStore.state.lang]
 })

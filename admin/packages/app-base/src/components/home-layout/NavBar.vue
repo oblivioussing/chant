@@ -53,7 +53,7 @@
       <!-- 退出 -->
       <el-dropdown @command="onQuit">
         <div class="dropdown">
-          <el-avatar :src="avatarUrl" :size="25">
+          <el-avatar :src="avatarUrl">
             <img
               src="https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png" />
           </el-avatar>
@@ -177,7 +177,7 @@ async function onQuit() {
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  height: 45px;
+  height: 50px;
   padding: 0 10px;
   .left {
     display: flex;

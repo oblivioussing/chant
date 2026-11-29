@@ -74,11 +74,6 @@ let state = reactive({
   path: route?.path,
   tabs
 })
-// 监听页面关闭
-bus.on(BusEnum.ClosePage, (path) => {
-  path = path || route.path
-  onTabRemove(path as string)
-})
 // 监听tabs关闭
 bus.on(BusEnum.CloseTabs, () => {
   state.tabs = [indexRaw]
@@ -210,6 +205,9 @@ function onRemoveAll() {
 
 <style lang="scss">
 .nav-tab {
+  .el-tabs__header {
+    margin-bottom: 10px;
+  }
   .el-tabs__item {
     &.is-active {
       .el-tooltip__trigger {
@@ -219,8 +217,7 @@ function onRemoveAll() {
     .el-dropdown {
       line-height: inherit;
       .el-tooltip__trigger {
-        font-size: 12px;
-        font-weight: 400;
+        color: inherit;
       }
     }
   }

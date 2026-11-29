@@ -9,7 +9,6 @@
   "all": "全部",
   "batchDelete": "批量删除",
   "batchEdit": "批量编辑",
-  "formType": "表单类型",
   "record": "条记录",
   "filter": "过滤",
   "limitTips": "文件数量超出限制",

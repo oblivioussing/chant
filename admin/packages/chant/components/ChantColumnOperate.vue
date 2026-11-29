@@ -56,7 +56,7 @@ const widthCpd = computed(() => {
     return props.width
   }
   const count = props.options?.length || 0
-  let width = count > 1 ? 25 * count : 30
+  let width = count > 1 ? 35 * count : 30
   width = slots.default ? width + 25 : width
   return width
 })

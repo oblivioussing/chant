@@ -1,7 +1,7 @@
 import type { FormInstance } from 'element-plus'
-import { getCurrentInstance, onActivated } from 'vue'
+import { getCurrentInstance } from 'vue'
 import { useRoute } from 'vue-router'
-import { base, bus, shiki } from '@chant'
+import { bus, shiki } from '@chant'
 import type { FormColumn, FormProps, FormState as State } from '@chant/type'
 
 function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
@@ -23,8 +23,7 @@ function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
     loading: false,
     query: {} as any,
     pageType: props?.pageType,
-    selection: {} as any,
-    type: props?.type || 'dialog'
+    selection: {} as any
   }
   // 绑定表单实例
   function bindInstance(val: FormInstance) {
@@ -32,31 +31,12 @@ function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
   }
   // 关闭
   function close(state: State, emits: (evt: 'close') => void) {
-    if (state.type === 'page') {
-      base.closePage()
-    } else {
-      emits('close')
-    }
+    emits('close')
   }
   // 初始化
   function created(callback: (_: boolean) => void, state: State) {
-    if (state.type === 'page') {
-      state.selection = route?.query
-      state.query = { id: state.selection?.id }
-      // onActivated
-      onActivated(() => {
-        // 路由参数是否变化
-        const isModify = _isRouterQueryModify(state)
-        if (isModify) {
-          state.selection = route?.query
-          state.query = { id: state.selection?.id }
-          callback(_hasGetDetail(state))
-        }
-      })
-    } else {
-      state.selection = props?.selection
-      state.query = { id: props?.selection?.id }
-    }
+    state.selection = props?.selection
+    state.query = { id: props?.selection?.id }
     callback(_hasGetDetail(state))
   }
   // 获取数据
@@ -110,13 +90,8 @@ function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
       return true
     }
     let busName = route.path
-    if (state.type === 'dialog') {
-      instance?.emit('update')
-      instance?.emit('close')
-    } else if (state.type === 'page') {
-      base.closePage()
-      busName = base.getParentPath(route?.path)
-    }
+    instance?.emit('update')
+    instance?.emit('close')
     if (config?.refresh !== false) {
       bus.emit(busName)
     }
@@ -155,25 +130,11 @@ function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
       }
     }
   }
-  // 路由参数是否变化
-  function _isRouterQueryModify(state: State) {
-    let status = false
-    const query = route.query
-    for (const item in query) {
-      if (query[item] !== state.query[item]) {
-        status = true
-        break
-      }
-    }
-    return status
-  }
   // 是否需要获取详情
   function _hasGetDetail(state: State) {
-    let copyFlag: any = state.copyFlag
-    if (state.type === 'page') {
-      copyFlag = Number(route.query.copyFlag)
-    }
-    return copyFlag || ['detail', 'edit'].includes(props?.pageType as string)
+    return Boolean(
+      state.copyFlag || ['detail', 'edit'].includes(props?.pageType as string)
+    )
   }
 
   return {

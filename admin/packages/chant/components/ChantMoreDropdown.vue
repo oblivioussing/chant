@@ -17,7 +17,6 @@ import { More } from '@element-plus/icons-vue'
 .dropdown {
   color: var(--main-color);
   cursor: pointer;
-  font-size: 16px;
   margin-left: 5px;
 }
 </style>

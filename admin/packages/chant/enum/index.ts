@@ -7,7 +7,6 @@ export enum ContentTypeEnum {
 }
 
 export enum BusEnum {
-  ClosePage = 'close-page',
   CloseTabs = 'close-tabs'
 }
 

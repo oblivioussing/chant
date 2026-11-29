@@ -1,13 +1,11 @@
 import { cloneDeep } from 'lodash'
-import bus from './bus'
-import { BusEnum, ContentTypeEnum, LangEnum, StorageEnum } from '../enum'
+import { ContentTypeEnum, LangEnum, StorageEnum } from '../enum'
 import storage from './storage'
 import type { FormColumn, ListColumn } from '../type'
 
 type Columns = FormColumn[] | ListColumn[]
 
 type PageStorage = {
-  formType?: string
   tableFilter?: any
 }
 
@@ -16,10 +14,6 @@ export function clearUrlQuery(path: string) {
   // 移除路由参数缓存
   removeRouterQuery(path)
   history.replaceState(history.state, '', path)
-}
-// 关闭页面
-export function closePage(path?: string) {
-  bus.emit(BusEnum.ClosePage, path || '')
 }
 // 对象数组去重
 export function distinct(arr: any[], key?: string) {

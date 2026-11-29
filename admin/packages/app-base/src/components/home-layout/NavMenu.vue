@@ -14,9 +14,6 @@
               <el-icon>
                 <chant-icon-font :icon="icon(item.icon)"></chant-icon-font>
               </el-icon>
-              <el-text v-if="props.isCollapse" truncated>
-                {{ title(item.meta) }}
-              </el-text>
             </div>
             <div v-if="!props.isCollapse" class="menu-item-text">
               <el-text truncated>{{ title(item.meta) }}</el-text>
@@ -128,6 +125,8 @@ function onOpen(index: string) {
   flex-direction: column;
   overflow: hidden;
   padding-right: 1px;
+  user-select: none;
+  -webkit-user-select: none;
   .menu-box {
     --el-menu-text-color: var(--white-color);
     --el-menu-bg-color: var(--balck-color);
@@ -154,12 +153,14 @@ function onOpen(index: string) {
     .el-text {
       color: inherit;
     }
-    .el-menu-item {
-      font-size: 12px;
-      height: 40px;
-      line-height: 40px;
-    }
     .el-sub-menu {
+      &:not(.nest) > .el-sub-menu__title:hover {
+        background-color: color-mix(
+          in srgb,
+          var(--main-color) 12%,
+          transparent
+        );
+      }
       &.is-active {
         .el-sub-menu__title {
           background-color: var(--main-color);
@@ -167,8 +168,6 @@ function onOpen(index: string) {
         }
       }
       .el-sub-menu__title {
-        height: 40px;
-        line-height: 40px;
         padding: 0 10px;
         .el-sub-menu__icon-arrow {
           right: 10px;
@@ -182,7 +181,6 @@ function onOpen(index: string) {
             display: flex;
             flex-direction: column;
             align-items: center;
-            font-size: 12px;
             gap: 5px;
             line-height: 1;
           }
@@ -236,7 +234,7 @@ function onOpen(index: string) {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.7);
     font-size: 12px;
-    padding: 5px 0;
+    padding: 8px 0;
     text-align: center;
   }
 }

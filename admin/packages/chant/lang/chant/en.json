@@ -10,7 +10,6 @@
   "all": "all",
   "batchDelete": "batch delete",
   "batchEdit": "batch edit",
-  "formType": "form type",
   "record": "records",
   "filter": "filter",
   "limitTips": "The number of files exceeds the limit"

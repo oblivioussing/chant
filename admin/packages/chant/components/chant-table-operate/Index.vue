@@ -58,36 +58,27 @@
           </template>
         </el-dropdown>
       </el-button-group>
-      <el-button-group
-        v-if="vModel.columns && props.showFilter && props.showFormType"
-        class="m-l-10">
-        <!-- 表单操作方式 -->
-        <chant-button
-          v-if="props.showFormType"
-          :content="t('chant.formType')"
-          @click="onFormType">
-          <chant-icon-font :icon="formTypeIcon"></chant-icon-font>
-        </chant-button>
-        <!-- 字段筛选 -->
+      <!-- <el-button-group v-if="vModel.columns && props.showFilter" class="m-l-10"> -->
+      <!-- 字段筛选 -->
+      <div class="m-l-10">
         <field-filter
           v-if="vModel.columns && props.showFilter"
           v-model="vModel"
           :lang="props.lang"
           :parent-node="groupsRef">
         </field-filter>
-      </el-button-group>
+      </div>
+      <!-- </el-button-group> -->
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, type ModelRef } from 'vue'
-import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Setting, More } from '@element-plus/icons-vue'
-import { base } from '@chant'
 import { chant as chantLang } from '@chant/lang'
-import type { FormType, Lang, ListState } from '@chant/type'
+import type { Lang, ListState } from '@chant/type'
 import FieldFilter from './FieldFilter.vue'
 
 // type
@@ -97,12 +88,10 @@ interface Props {
   options?: Option[] // 按钮选项
   showCheckedAll?: boolean // 是否显示全选
   showFilter?: boolean // 是否显示过滤按钮
-  showFormType?: boolean // 是否显示表单类型
 }
 // props
 const props = withDefaults(defineProps<Props>(), {
-  showFilter: true,
-  showFormType: true
+  showFilter: true
 })
 // emits
 const emits = defineEmits(['add', 'set', 'delete', 'more'])
@@ -113,17 +102,9 @@ const en = { ...props.lang?.en, chant: chantLang.en }
 const zh = { ...props.lang?.zh, chant: chantLang.zh }
 const { t } = useI18n({ messages: { en, zh } })
 const { t: gt } = useI18n({ useScope: 'global' })
-const route = useRoute()
 // ref
 const groupsRef = ref()
 // computed
-const formTypeIcon = computed(() => {
-  const map = {
-    page: '13',
-    dialog: 'popup'
-  } as any
-  return map[vModel.value.formType]
-})
 const isSelected = computed(() => {
   const { selections, all } = vModel.value
   return selections.length > 0 || all === 1
@@ -134,8 +115,6 @@ onMounted(() => {
     // 按钮组
     buttonGroup()
   })
-  // 获取缓存formType
-  getStorageFormType()
 })
 // 按钮组
 function buttonGroup() {
@@ -151,14 +130,6 @@ function buttonGroup() {
     })
   }, 1000)
 }
-// 获取缓存formType
-function getStorageFormType() {
-  const obj = base.getPageStorage(route.path)
-  const formType = obj?.formType
-  if (formType) {
-    vModel.value.formType = formType as FormType
-  }
-}
 // 显示按钮
 function show(type: Option) {
   return props.options?.includes(type)
@@ -166,17 +137,6 @@ function show(type: Option) {
 // checkbox change
 function onChange(val: any) {
   vModel.value.all = val ? 1 : 0
-}
-// 表单操作方式
-function onFormType() {
-  let formType: FormType
-  if (vModel.value.formType === 'dialog') {
-    formType = 'page'
-  } else {
-    formType = 'dialog'
-  }
-  vModel.value.formType = formType
-  base.setPageStorage(route.path, 'formType', formType)
 }
 </script>
 
@@ -209,9 +169,6 @@ function onFormType() {
       border-radius: 0;
     }
     border-right: none;
-    padding: 0;
-    height: 28px;
-    width: 28px;
   }
   .p-l-5 {
     padding-left: 5px;
@@ -221,13 +178,6 @@ function onFormType() {
   }
   .m-l-10 {
     margin-left: 10px;
-  }
-  :deep(.el-button) {
-    height: 28px;
-  }
-  :deep(.el-button:focus) {
-    outline: 0;
-    outline-offset: 0;
   }
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="chant-form-footer" :class="{ toolbar: vModel.type !== 'dialog' }">
+  <div class="chant-form-footer">
     <div>
       <!-- 继续新增 -->
       <el-checkbox
@@ -30,7 +30,7 @@
 <script setup lang="ts">
 import { type ModelRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { base, type FormType, type PageType } from '@chant'
+import type { PageType } from '@chant'
 import { chant as lang } from '@chant/lang'
 
 // type
@@ -38,7 +38,6 @@ type ModelValue = {
   continueAdd: boolean
   loading: boolean
   pageType: PageType
-  type: FormType
 }
 // emits
 const emits = defineEmits(['close', 'save'])
@@ -49,11 +48,7 @@ const { t } = useI18n({ messages: lang })
 const { t: gt } = useI18n({ useScope: 'global' })
 // 关闭
 function onClose() {
-  if (vModel.value.type === 'page') {
-    base.closePage()
-  } else {
-    emits('close')
-  }
+  emits('close')
 }
 </script>
 

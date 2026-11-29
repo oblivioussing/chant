@@ -4,13 +4,11 @@ import { type RouterEntity } from './model'
 type Keys = keyof RouterEntity
 type ZodObj = Partial<Record<Keys, ZodType>>
 
-const Base = z
-  .object({
-    level: z.number({ error: '等级不能为空' }),
-    name: z.string().nonempty('名称不能为空'),
-    parentId: z.string().nonempty('父节点id不能为空')
-  } satisfies ZodObj)
-  .passthrough()
+const Base = z.object({
+  level: z.number({ error: '等级不能为空' }),
+  name: z.string().nonempty('名称不能为空'),
+  parentId: z.string().nonempty('父节点id不能为空')
+} satisfies ZodObj)
 // 新增
 export const AddVali = Base.extend({} satisfies ZodObj)
 // 更新

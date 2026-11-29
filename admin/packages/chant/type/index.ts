@@ -13,8 +13,6 @@ export type FileBizType = 'avatar'
 
 export type PageType = 'add' | 'edit' | 'detail'
 
-export type FormType = 'dialog' | 'inline' | 'page'
-
 export type ColumnPage = PageType | 'list'
 
 type BaseColumn = {
@@ -110,14 +108,12 @@ export type FormState = {
   loading: boolean // 保存loading
   query: any // 查询条件
   selection: any // 携带的数据
-  type: FormType // 页面类型
 }
 
 export type FormProps = {
   copyFlag?: 0 | 1
   pageType: PageType
   selection?: { id: string }
-  type?: FormType
 }
 
 export type FormEmits = {
@@ -137,7 +133,6 @@ export type ListState = {
   copyFlag?: 0 | 1 // 复制flag
   mixForm?: boolean // mix-form是否显示
   extra: Record<string, any> // 页面额外数据
-  formType: FormType // 表单操作方式
   keepQuery: Record<string, any> // 持续存在的查询条件
   list: any[] // 列表数据
   loading: boolean // loading

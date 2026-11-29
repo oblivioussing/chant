@@ -18,7 +18,7 @@
       :reserve-selection="props.reserveSelection"
       :selectable="selectable"
       type="selection"
-      width="35" />
+      width="48" />
     <!-- table-column -->
     <el-table-column
       v-for="item in availableColumns"
@@ -394,12 +394,7 @@ function translate(column: Column) {
   .el-button + .el-button {
     margin-left: 3px;
   }
-  .el-table__inner-wrapper {
-    height: 100% !important;
-  }
   .el-table__header-wrapper {
-    height: 38px;
-    line-height: 38px;
     .el-table__cell {
       background-color: var(--gray-color) !important;
     }
@@ -407,11 +402,7 @@ function translate(column: Column) {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 5px;
     }
-  }
-  .cell {
-    padding: 0 5px;
   }
   .content-box {
     display: flex;

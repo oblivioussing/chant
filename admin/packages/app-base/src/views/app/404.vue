@@ -5,7 +5,6 @@
       <!-- 返回上一页 -->
       <el-button
         style="width: 80px"
-        size="small"
         type="primary"
         @click="onPrevious">
         {{ t('backToPrevious') }}
@@ -13,7 +12,6 @@
       <!-- 返回首页 -->
       <el-button
         style="width: 80px"
-        size="small"
         type="primary"
         @click="onIndex">
         {{ t('backToIndex') }}
