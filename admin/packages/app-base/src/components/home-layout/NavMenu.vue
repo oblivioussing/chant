@@ -157,7 +157,7 @@ function onOpen(index: string) {
       &:not(.nest) > .el-sub-menu__title:hover {
         background-color: color-mix(
           in srgb,
-          var(--main-color) 12%,
+          var(--main-color) 80%,
           transparent
         );
       }
@@ -196,7 +196,6 @@ function onOpen(index: string) {
         &:hover {
           background-color: var(--main-color);
           color: var(--white-color) !important;
-          opacity: 0.8;
         }
         &.is-active {
           color: var(--main-color);

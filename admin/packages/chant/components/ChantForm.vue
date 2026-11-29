@@ -262,8 +262,8 @@ const labelWidthCpd = computed(() => {
   }
   const lang = appStore.state.lang
   const map = new Map([
-    [LangEnum.En, '100px'],
-    [LangEnum.Zh, '80px']
+    [LangEnum.En, '120px'],
+    [LangEnum.Zh, '100px']
   ])
   return map.get(lang)
 })

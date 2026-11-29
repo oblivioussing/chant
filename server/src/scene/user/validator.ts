@@ -15,7 +15,7 @@ const Base = z
       .regex(/^1[3-9]\d{9}$/, '手机号码格式不正确'),
     roleIds: z.array(z.string()).nonempty('角色组不能为空')
   } satisfies ZodObj)
-  .passthrough()
+  .loose()
 // 新增
 export const AddVali = Base.extend({
   password: z.string().nonempty('密码不能为空')

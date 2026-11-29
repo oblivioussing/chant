@@ -101,7 +101,6 @@ export type Lang = {
 }
 
 export type FormState = {
-  continueAdd?: boolean // 是否继续新增
   copyFlag?: 0 | 1 // 是否复制新增
   form: any // 表单数据
   formLoading: boolean // 表单加载loading

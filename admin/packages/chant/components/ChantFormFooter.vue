@@ -1,15 +1,6 @@
 <template>
   <div class="chant-form-footer">
     <div>
-      <!-- 继续新增 -->
-      <el-checkbox
-        v-if="vModel.pageType === 'add'"
-        v-model="vModel.continueAdd"
-        class="continue">
-        {{ t('continueAdd') }}
-      </el-checkbox>
-    </div>
-    <div>
       <slot></slot>
       <template v-if="!$slots.default">
         <!-- 关闭 -->
@@ -31,11 +22,9 @@
 import { type ModelRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { PageType } from '@chant'
-import { chant as lang } from '@chant/lang'
 
 // type
 type ModelValue = {
-  continueAdd: boolean
   loading: boolean
   pageType: PageType
 }
@@ -44,7 +33,6 @@ const emits = defineEmits(['close', 'save'])
 // model
 const vModel = defineModel() as ModelRef<ModelValue>
 // use
-const { t } = useI18n({ messages: lang })
 const { t: gt } = useI18n({ useScope: 'global' })
 // 关闭
 function onClose() {
@@ -55,14 +43,11 @@ function onClose() {
 <style scoped lang="scss">
 .chant-form-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-right: 5px;
   margin-top: 5px;
   :deep(.el-button + .el-button) {
     margin-left: 8px;
-  }
-  .continue {
-    font-weight: normal;
   }
 }
 </style>

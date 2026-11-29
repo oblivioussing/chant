@@ -189,6 +189,7 @@ async function onQuit() {
     }
     .pointer {
       cursor: pointer;
+      margin: 5px 0 0 5px;
     }
   }
   .right {

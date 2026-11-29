@@ -13,7 +13,7 @@ const Base = z
       .min(0.1, '不能小于0.1')
       .max(0.15, '不能大于0.15')
   } satisfies ZodObj)
-  .passthrough()
+  .loose()
 // 新增
 export const AddVali = Base.extend({} satisfies ZodObj)
 // 更新

@@ -5,20 +5,20 @@ export const IdVali = z
   .object({
     id: z.string().nonempty('id不能为空')
   })
-  .passthrough()
+  .loose()
 // ids
 export const IdsVali = z
   .object({
     ids: z.array(z.string()).nonempty('ids不能为空')
   })
-  .passthrough()
+  .loose()
 // many
 export const ManyVali = z
   .object({
     all: z.number().optional(),
     ids: z.array(z.string()).optional()
   })
-  .passthrough()
+  .loose()
   .refine((data) => {
     const hasIds = Array.isArray(data.ids) && data.ids.length > 0
     if (data.all !== undefined || hasIds) {

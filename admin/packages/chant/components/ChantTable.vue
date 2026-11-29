@@ -115,7 +115,9 @@ import dayjs from 'dayjs'
 import Sortable from 'sortablejs'
 import {
   computed,
+  nextTick,
   onActivated,
+  onBeforeUnmount,
   onMounted,
   reactive,
   ref,
@@ -174,6 +176,7 @@ const tagColorList = [
   'gray'
 ]
 const tagValMap = {} as Record<string, Set<string>>
+let sortable: Sortable | null = null
 // ref
 const tableRef = ref<TableInstance>()
 // state
@@ -211,6 +214,13 @@ watch(
     allCheckedStatus()
   }
 )
+watch(
+  () => list.value,
+  async () => {
+    await nextTick()
+    initSortable()
+  }
+)
 // resize
 window.addEventListener('resize', () => {
   // 列表容器自适应
@@ -230,8 +240,10 @@ onActivated(() => {
   // 列表容器自适应
   tableAdapter()
   // 初始化拖拽
-  initSortable()
+  nextTick(initSortable)
 })
+// 组件卸载时
+onBeforeUnmount(destroySortable)
 // 全选按钮禁用状态
 function allCheckedStatus() {
   const tablEl = tableRef.value?.$el as HTMLElement
@@ -251,21 +263,29 @@ function allCheckedStatus() {
 }
 // 初始化拖拽
 function initSortable() {
+  destroySortable()
   if (!props.sort || !list.value?.length) {
     return
   }
   const el = tableRef.value?.$el.querySelector('.el-table__body > tbody')
-  Sortable.create(el, {
+  if (!el) {
+    return
+  }
+  sortable = Sortable.create(el, {
     onEnd: (event: any) => {
       const { oldIndex, newIndex } = event
-      const oldRow = list.value?.[oldIndex]
-      const newRow = list.value?.[newIndex]
-      if (list.value) {
-        list.value[oldIndex] = newRow
-        list.value[newIndex] = oldRow
+      if (!list.value || oldIndex === newIndex) {
+        return
       }
+      const [row] = list.value.splice(oldIndex, 1)
+      list.value.splice(newIndex, 0, row)
     }
   })
+}
+// 销毁拖拽
+function destroySortable() {
+  sortable?.destroy()
+  sortable = null
 }
 // 滚动到底部
 function scrollToBottom() {

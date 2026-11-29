@@ -9,7 +9,7 @@ const Base = z
     name: z.string().nonempty('名称不能为空'),
     orgId: z.string().nonempty('组织不能为空')
   } satisfies ZodObj)
-  .passthrough()
+  .loose()
 // 新增
 export const AddVali = Base.extend({} satisfies ZodObj)
 // 更新

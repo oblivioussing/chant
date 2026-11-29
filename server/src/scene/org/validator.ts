@@ -9,7 +9,7 @@ const Base = z
     level: z.number({ error: '等级不能为空' }),
     name: z.string().nonempty('名称不能为空')
   } satisfies ZodObj)
-  .passthrough()
+  .loose()
 // 新增
 export const AddVali = Base.extend({
   parentId: z.string().nonempty('父节点id不能为空')

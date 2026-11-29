@@ -83,7 +83,11 @@ export function toEntity<T>(
     const entityValue = entity[item]
     const isNumber = typeof entityValue === 'number'
     const isDecimal = entityValue instanceof Prisma.Decimal
-    if (value === undefined && part) {
+    if (value === undefined) {
+      if (part) {
+        continue
+      }
+      obj[item] = structuredClone(entityValue)
       continue
     }
     if (isDate(entityValue)) {

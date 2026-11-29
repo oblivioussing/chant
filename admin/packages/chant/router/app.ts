@@ -19,7 +19,7 @@ export default [
     children: [
       {
         path: '',
-        name: '',
+        name: 'home',
         component: () => import('@app-base/views/app/index/index.vue'),
         meta: { title: '首页' }
       }

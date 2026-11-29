@@ -15,7 +15,6 @@ function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
   const apiMap = { add: 'add', edit: 'update' }
   const api = apiMap[props?.pageType as 'add' | 'edit'] as 'add' | 'update'
   const state = {
-    continueAdd: false,
     copyFlag: props?.copyFlag as 0 | 1,
     form: {} as any,
     formLoading: false,
@@ -82,12 +81,6 @@ function useFormer(props?: FormProps, config?: { columns?: FormColumn[] }) {
     state.loading = false
     if (code !== '1') {
       return false
-    }
-    // 是否继续新增
-    if (state.continueAdd) {
-      state.form = {}
-      formInstance.resetFields()
-      return true
     }
     let busName = route.path
     instance?.emit('update')

@@ -10,7 +10,7 @@ const Base = z
     name: z.string().nonempty('名称不能为空'),
     parentId: z.string().nonempty('父节点id不能为空')
   } satisfies ZodObj)
-  .passthrough()
+  .loose()
 // 新增
 export const AddVali = Base.extend({} satisfies ZodObj)
 // 更新
