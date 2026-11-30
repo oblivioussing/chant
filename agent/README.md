@@ -35,7 +35,8 @@ Swagger: <http://127.0.0.1:8000/docs>
 Docker:
 
 ```powershell
-docker compose up -d --build
+cd C:\Project\Code\chant
+docker compose up -d --build agent
 ```
 
 ## 必需配置

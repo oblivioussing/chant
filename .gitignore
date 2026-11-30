@@ -1,0 +1,4 @@
+.env
+.ruff.vsix
+.python314-installer.exe
+*.log

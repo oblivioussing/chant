@@ -41,7 +41,7 @@ class Shiki {
   }
 
   constructor() {
-    this.ryougi.baseurl = import.meta.env.DEV ? '/proxy/' : '/'
+    this.ryougi.baseurl = import.meta.env.DEV ? '/proxy/' : '/chant/'
   }
 
   // get请求
