@@ -6,7 +6,7 @@ import { defineConfig, loadEnv } from 'vite'
 import { lazyImport, VxeResolver } from 'vite-plugin-lazy-import'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import setupName from './vite-plugins/setup-name.ts'
+import setupName from './vite-plugins/setup-name'
 
 export default defineConfig(({ mode }) => {
   const { VITE_API_URL } = loadEnv(mode, 'env')
