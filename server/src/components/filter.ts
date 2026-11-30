@@ -25,6 +25,12 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         const message = exceptionResponse['message']
         result.code = '4'
         result.msg = Array.isArray(message) ? message[0] : message
+      } else if (status === 401 || status === 403) {
+        result.code = '3'
+        result.msg = exception.message
+      } else {
+        result.code = '5'
+        result.msg = exception.message
       }
     } else {
       result.code = '5'

@@ -4,6 +4,16 @@
   },
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "python.defaultInterpreterPath": "C:\\Project\\Sdk\\venvs\\chant-agent\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
   "[prisma]": {
     "editor.defaultFormatter": "Prisma.prisma"
   }

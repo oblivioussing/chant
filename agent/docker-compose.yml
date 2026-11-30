@@ -1,0 +1,15 @@
+services:
+  agent:
+    build:
+      context: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - agent-storage:/app/storage
+    restart: unless-stopped
+
+volumes:
+  agent-storage:
+
